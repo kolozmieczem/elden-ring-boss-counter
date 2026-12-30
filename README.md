@@ -1,5 +1,7 @@
 # Elden Ring Boss Counter
 
+This is the source code. The ready-to-use program is on [Nexus Mods](https://www.nexusmods.com/eldenring/mods/12143).
+
 Small overlay that shows the current boss, time spent on it and deaths, plus total play time and deaths when you are not fighting. Everything is picked up from the game, there is nothing to start or stop by hand.
 
 It is a separate program. It only reads the game's memory, it doesn't inject anything and doesn't touch game files or saves.
