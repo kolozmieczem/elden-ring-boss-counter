@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Copyright (c) 2026 kolozmieczem. Mozilla Public License 2.0, https://mozilla.org/MPL/2.0/ -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Boss Counter</title>
+<style>
+@font-face { font-family: counter; src: url(font.ttf); }
+body { margin: 0; overflow: hidden; text-align: right; font-family: counter, Georgia, serif;
+       color: #e9e0cb; text-shadow: 0 0 5px #000, 0 1px 3px #000; }
+#card { display: inline-block; min-width: 300px; padding: 18px 40px 20px 70px;
+        background: linear-gradient(90deg, transparent, rgba(6,5,4,.42) 25%, rgba(6,5,4,.74) 55%, rgba(6,5,4,.74) 85%, transparent);
+        -webkit-mask: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
+#name { font-size: 27px; line-height: 1.2; }
+#rule { height: 1px; margin: 6px -30px 7px -50px; background: linear-gradient(90deg, transparent, var(--accent, #b09258) 75%, transparent); }
+#time { font-size: 21px; font-variant-numeric: tabular-nums; }
+#deaths { font-size: 19px; margin-right: 18px; color: #ada38e; }
+.death { --accent: #b03026; }
+.death #deaths { color: #d65c4c; }
+.win { --accent: #d6b470; }
+.win #name { color: #d6b470; }
+.idle #name, .idle #rule { display: none; }
+.hidden { visibility: hidden; }
+</style>
+<div id="card" class="hidden">
+  <div id="name"></div>
+  <div id="rule"></div>
+  <span id="deaths"></span><span id="time"></span>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+
+// called by state.js, which the counter rewrites
+function update(s) {
+  $('card').className = !s.game ? 'hidden' : s.boss ? s.state : 'idle';
+  $('name').textContent = s.boss || '';
+  $('deaths').textContent = s.boss ? s.bdeaths : s.deaths;
+  $('time').textContent = s.boss ? s.btime : s.time;
+}
+
+function poll() {
+  const el = document.createElement('script');
+  el.src = 'state.js?' + Date.now();
+  el.onload = el.onerror = () => { el.remove(); setTimeout(poll, 250); };
+  document.body.append(el);
+}
+poll();
+</script>
+</html>
